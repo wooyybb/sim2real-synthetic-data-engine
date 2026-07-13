@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-      - chore/bootstrap-repository
+      - sprint/00-bootstrap
   pull_request:
     branches:
       - main

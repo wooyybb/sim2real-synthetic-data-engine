@@ -77,7 +77,7 @@
 - 모든 실험 실행 시 seed를 코드에 명시하고 기록한다.
 
 ### 경로 하드코딩 금지
-- 개인 PC의 절대 경로(예: `C:\Users\username\...`)를 코드에 기록하지 않는다.
+- 개인 PC의 절대 경로(예: `<USER_HOME>/...`)를 코드에 기록하지 않는다.
 - 상대 경로 또는 환경변수로 처리:
   ```python
   import os
@@ -245,6 +245,50 @@
 - main에 항상 실행 불가능한 중간 상태를 올리지 않는다.
 - 큰 기능은 별도 branch에서 개발한 뒤 검토하고 main에 병합한다.
 - 각 작업 종료 시 commit 여부와 commit hash를 보고한다.
+
+---
+
+## Sprint Preservation Policy
+
+Every development task must belong to a numbered Sprint.
+
+For every Sprint:
+
+1. Define one objective and one limited implementation scope.
+2. Work on a dedicated branch:
+   - `sprint/<number>-<short-name>`
+3. Create or update:
+   - `docs/sprints/SPRINT_<number>_<NAME>.md`
+4. Record:
+   - objective
+   - included scope
+   - excluded scope
+   - design decisions
+   - changed files
+   - commands executed
+   - actual test results
+   - failures and fixes
+   - completed items
+   - incomplete items
+   - known limitations
+   - recommended next Sprint
+5. Update `docs/sprints/README.md`.
+6. Commit only after the acceptance criteria have been checked.
+7. Open a Pull Request containing the Sprint summary and verification evidence.
+8. Do not overwrite previous Sprint reports.
+9. Do not treat Codex conversation history as project documentation.
+10. GitHub commits, Pull Requests, Sprint reports, and tags are the source of truth.
+11. Do not start the next Sprint before the current Sprint has been reviewed and committed.
+12. Do not mix unrelated features into one Sprint.
+
+At task completion, Codex must:
+
+- Review `git diff`.
+- Run the relevant tests.
+- Update the Sprint documentation.
+- Create a commit.
+- Attempt push or Pull Request creation when requested and available.
+- Accurately report the Git operations that were actually performed.
 
 ---
 

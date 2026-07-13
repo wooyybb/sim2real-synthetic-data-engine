@@ -224,6 +224,9 @@ sim2real-synthetic-data-engine/
 │   └── README.md                    # Dataset 관리 원칙
 │
 ├── docs/
+│   ├── sprints/
+│   │   ├── README.md                # Sprint 문서 인덱스
+│   │   └── SPRINT_00_BOOTSTRAP.md   # Sprint 00 기록
 │   ├── project_spec.md              # 프로젝트 스펙
 │   └── architecture.md              # 아키텍처 설계
 │
