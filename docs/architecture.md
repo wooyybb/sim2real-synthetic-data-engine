@@ -107,7 +107,35 @@
 
 ---
 
-## 모듈 경계 및 책임 (Planned)
+## 모듈 경계 및 책임
+
+### 0. `sim2real_engine.config`
+**책임**: YAML 기반 실험 설정 로딩 및 schema validation
+
+**입력**:
+- `configs/examples/minimal.yaml` 형식의 YAML 파일
+
+**출력**:
+- `ProjectConfig`
+- `SceneConfig`
+- `RenderingConfig`
+- `RandomizationConfig`
+
+**구현 상태**: Sprint 01 완료. 실제 BlenderProc 실행이나 학습 실행은 포함하지 않음.
+
+### 0.1. `sim2real_engine.dataset`
+**책임**: 합성데이터 한 sample의 표준 contract 정의
+
+**입력**:
+- Python mapping 또는 JSON-compatible dictionary
+
+**출력**:
+- `DatasetSample`
+- `CameraMetadata`
+- `ObjectAnnotation`
+- `BoundingBox`
+
+**구현 상태**: Sprint 01 완료. 파일 존재 검증, COCO/YOLO export, mask polygon/RLE는 미구현.
 
 ### 1. `sim2real_engine.scene_generation`
 **책임**: 3D 장면 구성 및 메타데이터 관리
@@ -121,7 +149,7 @@
 - Camera pose configuration
 - Lighting setup specification
 
-**미구현**: Bootstrap 단계에서 미작성. Phase 2 계획.
+**미구현**: Phase 2 이후 계획.
 
 ### 2. `sim2real_engine.rendering`
 **책임**: BlenderProc 통합 및 렌더링 오케스트레이션
@@ -277,21 +305,6 @@
 
 **미구현**: Phase 7 계획.
 
-### 10. `sim2real_engine.utils`
-**책임**: 공통 유틸리티 및 helper 함수
-
-**포함 항목**:
-- File I/O helpers (image, JSON, YAML)
-- Path management
-- Config loading and validation
-- Logging setup
-- Seed management
-- Version info
-
-**미구현**: Phase 2 계획.
-
----
-
 ## Config-Driven Architecture
 
 모든 실험은 **YAML 설정 파일**로 완전히 제어된다.
@@ -299,49 +312,43 @@
 ### 설정 파일 구조
 
 ```yaml
-# configs/experiment_01_baseline.yaml
-experiment:
-  name: "baseline_no_augmentation"
-  seed: 42
-  description: "Synthetic images, no domain randomization"
-
+# configs/examples/minimal.yaml
+experiment_name: minimal_config_contract
+seed: 42
+output_dir: outputs/minimal
+device: auto
+scene:
+  profile: tabletop_three_objects
+  num_images: 10
+  class_names:
+    - cube
+    - sphere
+    - cylinder
+  asset_dir: assets/objects
 rendering:
-  scene_path: "assets/scenes/simple_cube.blend"
-  num_views: 100
-  resolution: [512, 512]
-  output_dir: "outputs/experiment_01"
-
-domain_randomization:
+  width: 640
+  height: 640
+  rgb: true
+  depth: true
+  instance_mask: true
+  semantic_mask: false
+randomization:
   enabled: false
-
-appearance_adaptation:
-  enabled: false
-
-training:
-  model: "yolov8n"  # nano model
-  epochs: 30
-  batch_size: 8
-  lr: 0.001
-  device: "cuda:0"  # or "cpu"
-  
-dataset:
-  train_ratio: 0.7
-  val_ratio: 0.15
-  test_ratio: 0.15
+  background: false
+  lighting: false
+  material: false
+  camera: false
+  sensor_noise: false
 ```
 
 ### CLI 호출 예시
 
 ```bash
-# 실험 1: Baseline
-python scripts/run_experiment.py --config configs/experiment_01.yaml
-
-# 실험 2: +DR
-python scripts/run_experiment.py --config configs/experiment_02.yaml
-
-# 실험 3: +DR+Adaptation
-python scripts/run_experiment.py --config configs/experiment_03.yaml --device cuda --mixed_precision
+# Sprint 01 config validation
+python scripts/validate_config.py configs/examples/minimal.yaml
 ```
+
+실험 실행 CLI, BlenderProc rendering, Domain Randomization, 학습 실행 CLI는 아직 구현되지 않았다.
 
 ---
 
@@ -434,4 +441,4 @@ outputs/
 
 **Last Updated**: 2026-07-13  
 **Status**: Planning Phase  
-**Revision**: 1.0 (Bootstrap)
+**Revision**: 1.1 (Config and Dataset Contract)

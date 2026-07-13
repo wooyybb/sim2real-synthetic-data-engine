@@ -77,7 +77,7 @@
 - 모든 실험 실행 시 seed를 코드에 명시하고 기록한다.
 
 ### 경로 하드코딩 금지
-- 개인 PC의 절대 경로(예: `C:\Users\username\...`)를 코드에 기록하지 않는다.
+- 개인 PC의 절대 경로(예: `<USER_HOME>/...`)를 코드에 기록하지 않는다.
 - 상대 경로 또는 환경변수로 처리:
   ```python
   import os
@@ -236,15 +236,19 @@
 
 ---
 
-## Git Workflow (Git 작업 원칙)
+## Git and Sprint Policy
 
-- 하나의 기능 단위가 끝날 때마다 commit한다.
-- commit 전에 `git status`, Ruff, pytest를 확인한다.
-- 실행하지 않은 기능이나 결과를 commit message에 작성하지 않는다.
-- Dataset, 생성 이미지, Weight, Checkpoint를 commit하지 않는다.
-- main에 항상 실행 불가능한 중간 상태를 올리지 않는다.
-- 큰 기능은 별도 branch에서 개발한 뒤 검토하고 main에 병합한다.
-- 각 작업 종료 시 commit 여부와 commit hash를 보고한다.
+- 사용자가 별도로 요청하지 않는 한 새로운 branch를 생성하지 않는다.
+- 개인 프로젝트의 기본 개발 branch는 `main`이다.
+- 각 Sprint가 끝날 때 관련 테스트를 실행하고 변경사항을 commit한다.
+- 각 Sprint는 별도의 Sprint 문서와 Interview Guide를 남긴다.
+- 각 Sprint 완료 후 annotated Git tag를 생성한다.
+- Dataset, 생성 이미지, model weight, checkpoint, secret은 commit하지 않는다.
+- 실행하지 않은 기능과 측정하지 않은 결과를 문서에 작성하지 않는다.
+- 작업 도중 코드가 불안정하거나 대규모 변경이 필요한 경우에만 별도 branch 사용을 제안한다.
+- 사용자의 명시적인 승인 없이 branch를 자동 생성하지 않는다.
+- 사용자의 명시적인 승인 없이 main history를 rebase하거나 force push하지 않는다.
+- 작업 종료 전 `git diff`를 검토하고 실제 수행한 Git 작업, 테스트 결과, commit hash, tag 상태를 보고한다.
 
 ---
 

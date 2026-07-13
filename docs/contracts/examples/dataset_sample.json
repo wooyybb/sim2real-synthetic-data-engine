@@ -1,0 +1,37 @@
+{
+  "sample_id": "sample_000001",
+  "width": 640,
+  "height": 640,
+  "rgb_path": "outputs/minimal/rgb/sample_000001.png",
+  "depth_path": "outputs/minimal/depth/sample_000001.exr",
+  "instance_mask_path": "outputs/minimal/instance_mask/sample_000001.png",
+  "semantic_mask_path": null,
+  "camera": {
+    "intrinsic": [
+      [500.0, 0.0, 320.0],
+      [0.0, 500.0, 320.0],
+      [0.0, 0.0, 1.0]
+    ],
+    "extrinsic": [
+      [1.0, 0.0, 0.0, 0.0],
+      [0.0, 1.0, 0.0, 0.0],
+      [0.0, 0.0, 1.0, 1.0],
+      [0.0, 0.0, 0.0, 1.0]
+    ]
+  },
+  "objects": [
+    {
+      "object_id": 0,
+      "class_id": 0,
+      "class_name": "cube",
+      "bbox": {
+        "x": 120.0,
+        "y": 160.0,
+        "width": 96.0,
+        "height": 88.0
+      },
+      "visibility": 0.95,
+      "pose": null
+    }
+  ]
+}
