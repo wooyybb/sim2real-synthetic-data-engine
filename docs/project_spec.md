@@ -104,6 +104,21 @@
 5. ✅ README 및 AGENTS.md 최신화
 6. ✅ Colab 노트북 또는 재현 가능한 스크립트 제공
 
+## 현재 구현 상태
+
+| 항목 | 상태 | 비고 |
+|------|------|------|
+| Repository bootstrap | 완료 | Sprint 00 |
+| Configuration schema | 완료 | Sprint 01 |
+| Dataset sample contract | 완료 | Sprint 01 |
+| Annotation export | 예정 | Phase 3 |
+| Dataset validation | 예정 | Phase 3 |
+| BlenderProc rendering | 예정 | Phase 3 |
+| Domain randomization | 예정 | Phase 4 |
+| Detector training | 예정 | Phase 6 |
+| Appearance adaptation | 예정 | Phase 5 |
+| Real-world evaluation | 예정 | Phase 6 |
+
 ---
 
 ## 향후 확장 가능성 (Phase 2+)
@@ -168,5 +183,5 @@
 ---
 
 **Last Updated**: 2026-07-13  
-**Status**: Bootstrap Phase  
-**Revision**: 1.0
+**Status**: Bootstrap / Planning Phase
+**Revision**: 1.1

@@ -8,7 +8,7 @@
 
 ## 현재 상태
 
-**Bootstrap / Planning** - 저장소 초기화 및 기본 구조 설계 단계
+**Bootstrap / Planning** - 저장소 초기화, configuration schema, dataset sample contract 정의 단계
 
 ## 프로젝트 배경
 
@@ -212,22 +212,36 @@ sim2real-synthetic-data-engine/
 │
 ├── src/
 │   └── sim2real_engine/
+│       ├── config/                  # YAML config schema and loader
+│       ├── dataset/                 # Dataset sample contract models
 │       └── __init__.py              # Package initialization
 │
 ├── tests/
+│   ├── test_config_loader.py        # Config loader tests
+│   ├── test_dataset_models.py       # Dataset contract tests
 │   └── test_smoke.py                # Smoke tests
 │
 ├── configs/
+│   ├── examples/
+│   │   └── minimal.yaml             # Minimal valid config
 │   └── README.md                    # Config files 가이드
 │
 ├── data/
 │   └── README.md                    # Dataset 관리 원칙
 │
 ├── docs/
+│   ├── contracts/
+│   │   ├── dataset_sample.md        # Dataset sample contract
+│   │   └── examples/
+│   │       └── dataset_sample.json  # JSON-compatible sample example
+│   ├── sprints/
+│   │   ├── README.md                # Sprint index
+│   │   └── SPRINT_01_CONFIG_DATASET_CONTRACT.md
 │   ├── project_spec.md              # 프로젝트 스펙
 │   └── architecture.md              # 아키텍처 설계
 │
 ├── scripts/
+│   ├── validate_config.py           # Config validation CLI
 │   └── README.md                    # Utility scripts 가이드
 │
 ├── assets/
@@ -309,8 +323,8 @@ python -m pytest tests/ -v
 ### Phase 2: Planning & Design (다음)
 - [ ] BlenderProc 렌더링 모듈 설계
 - [ ] Annotation 포맷 정의
-- [ ] Dataset schema 확정
-- [ ] Config 구조 설계
+- [x] Dataset sample contract 정의
+- [x] Config 구조 설계
 
 ### Phase 3: Rendering & Annotation
 - [ ] BlenderProc scene 설정
@@ -343,8 +357,10 @@ python -m pytest tests/ -v
 | 항목 | 상태 | 비고 |
 |------|------|------|
 | Repository bootstrap | ✅ 완료 | - |
-| Dataset schema | 📋 예정 | Phase 2 |
+| Configuration schema | ✅ 완료 | Sprint 01 |
+| Dataset sample contract | ✅ 완료 | Sprint 01 |
 | Annotation export | 📋 예정 | Phase 3 |
+| Dataset validation | 📋 예정 | Phase 3 |
 | BlenderProc rendering | 📋 예정 | Phase 3 |
 | Domain randomization | 📋 예정 | Phase 4 |
 | Detector training | 📋 예정 | Phase 6 |
@@ -416,5 +432,5 @@ python -m pytest tests/ -v
 ---
 
 **Last updated**: 2026-07-13  
-**Status**: Bootstrap Phase  
+**Status**: Bootstrap / Planning Phase
 **Maintainer**: Sim2Real Developer

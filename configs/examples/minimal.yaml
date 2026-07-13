@@ -1,0 +1,26 @@
+experiment_name: minimal_config_contract
+seed: 42
+output_dir: outputs/minimal
+device: auto
+scene:
+  profile: tabletop_three_objects
+  num_images: 10
+  class_names:
+    - cube
+    - sphere
+    - cylinder
+  asset_dir: assets/objects
+rendering:
+  width: 640
+  height: 640
+  rgb: true
+  depth: true
+  instance_mask: true
+  semantic_mask: false
+randomization:
+  enabled: false
+  background: false
+  lighting: false
+  material: false
+  camera: false
+  sensor_noise: false
