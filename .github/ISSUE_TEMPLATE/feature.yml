@@ -1,0 +1,99 @@
+name: Feature Request
+description: Propose a new feature or improvement
+title: "[Feature] "
+labels: ["enhancement"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for proposing a feature enhancement!
+        Please fill in the details below.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 해결하려는 문제
+      description: 이 기능을 구현해야 하는 이유를 설명하세요.
+      placeholder: "예: 현재 rendering 파이프라인에서 X 기능이 없어서 Y를 할 수 없습니다."
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: 구현 범위
+      description: 이 feature에서 구현할 항목들
+      placeholder: |
+        - [ ] 항목 1
+        - [ ] 항목 2
+
+  - type: textarea
+    id: exclusions
+    attributes:
+      label: 제외 범위
+      description: 이 feature에서 의도적으로 제외할 항목들
+      placeholder: |
+        - [ ] 제외 항목 1
+        - [ ] 제외 항목 2
+
+  - type: textarea
+    id: io
+    attributes:
+      label: 입력과 출력
+      description: 이 기능의 입력 형식과 출력 형식을 설명하세요.
+      placeholder: |
+        입력: 
+        - 타입: ...
+        - 형식: ...
+        
+        출력:
+        - 타입: ...
+        - 형식: ...
+
+  - type: textarea
+    id: criteria
+    attributes:
+      label: 완료 기준
+      description: 이 기능이 완료되었다고 판단할 기준
+      placeholder: |
+        - [ ] 기준 1
+        - [ ] 기준 2
+
+  - type: textarea
+    id: testing
+    attributes:
+      label: 테스트 방법
+      description: 이 기능을 어떻게 테스트할 것인지 설명하세요.
+      placeholder: |
+        테스트 명령:
+        ```bash
+        command here
+        ```
+
+  - type: textarea
+    id: docs
+    attributes:
+      label: 관련 문서
+      description: 관련 문서나 참고 자료
+      placeholder: "예: docs/architecture.md#rendering"
+
+  - type: textarea
+    id: resources
+    attributes:
+      label: 예상되는 GPU·데이터 요구사항
+      description: 이 작업에 필요한 리소스 요구사항
+      placeholder: |
+        - GPU: RTX 2070 SUPER 또는 Colab T4
+        - 메모리: ~ GB
+        - 데이터: ~ GB
+        - 실행 시간: ~ 시간
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 확인사항
+      options:
+        - label: 기존 issue나 PR과 중복되지 않음
+        - label: MVP 범위 내의 기능임
+        - label: 데이터 보안 고려함

@@ -1,0 +1,42 @@
+# Normalize line endings for all files
+* text=auto
+
+# Text files
+*.txt text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.zip binary
+*.tar binary
+*.tar.gz binary
+*.7z binary
+
+# Models and weights
+*.pth binary
+*.pt binary
+*.ckpt binary
+*.weights binary
+*.pb binary
+
+# Archives
+*.zip binary
+*.rar binary
+
+# Note on Git LFS:
+# Large files (synthetic images, model weights, checkpoints) should be managed
+# via Git LFS or external storage (S3, Google Drive, etc.) in the future.
+# Track large files here after activating Git LFS:
+# *.png filter=lfs diff=lfs merge=lfs -text
+# *.jpg filter=lfs diff=lfs merge=lfs -text
+# *.pth filter=lfs diff=lfs merge=lfs -text
