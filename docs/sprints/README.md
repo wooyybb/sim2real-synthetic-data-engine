@@ -10,9 +10,10 @@
 
 ## Branches
 
-- 각 Sprint는 전용 브랜치에서 작업합니다.
-- 브랜치 형식은 `sprint/<number>-<short-name>`입니다.
-- `main`에는 검토되지 않은 중간 상태를 직접 올리지 않습니다.
+- 개인 프로젝트의 기본 개발 branch는 `main`입니다.
+- 사용자가 별도로 요청하지 않는 한 Sprint마다 새 branch를 만들지 않습니다.
+- 코드가 불안정하거나 대규모 변경이 필요한 경우에만 별도 branch 사용을 제안합니다.
+- 사용자의 명시적인 승인 없이 branch를 자동 생성하지 않습니다.
 
 ## Commits, Pull Requests, and Tags
 
@@ -26,16 +27,17 @@
 Sprint 완료 상태는 다음 조건을 만족해야 합니다.
 
 - Sprint 목표와 범위가 문서화됨
+- Interview Guide가 문서화됨
 - 포함/제외 범위가 명확함
 - 변경 파일과 설계 결정이 기록됨
 - 실제 실행한 명령과 결과가 기록됨
 - 실패와 수정 사항이 기록됨
 - 알려진 한계와 다음 Sprint 권장 사항이 기록됨
-- commit, push, Pull Request 상태가 기록됨
+- commit, push, tag 상태가 기록됨
 
 ## Sprint List
 
-| Sprint | Name                               | Status      | Branch                            | Tag     |
-| ------ | ---------------------------------- | ----------- | --------------------------------- | ------- |
-| 00     | Repository Bootstrap               | Committed   | main                              | Pending |
-| 01     | Configuration and Dataset Contract | In Progress | sprint/01-config-dataset-contract | Pending |
+| Sprint | Name                               | Status    | Commit         | Tag                               |
+| ------ | ---------------------------------- | --------- | -------------- | --------------------------------- |
+| 00     | Repository Bootstrap               | Completed | Git history 참조 | sprint-00-bootstrap               |
+| 01     | Configuration and Dataset Contract | Completed | Git history 참조 | sprint-01-config-dataset-contract |

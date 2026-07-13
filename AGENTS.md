@@ -236,59 +236,19 @@
 
 ---
 
-## Git Workflow (Git 작업 원칙)
+## Git and Sprint Policy
 
-- 하나의 기능 단위가 끝날 때마다 commit한다.
-- commit 전에 `git status`, Ruff, pytest를 확인한다.
-- 실행하지 않은 기능이나 결과를 commit message에 작성하지 않는다.
-- Dataset, 생성 이미지, Weight, Checkpoint를 commit하지 않는다.
-- main에 항상 실행 불가능한 중간 상태를 올리지 않는다.
-- 큰 기능은 별도 branch에서 개발한 뒤 검토하고 main에 병합한다.
-- 각 작업 종료 시 commit 여부와 commit hash를 보고한다.
-
----
-
-## Sprint Preservation Policy
-
-Every development task must belong to a numbered Sprint.
-
-For every Sprint:
-
-1. Define one objective and one limited implementation scope.
-2. Work on a dedicated branch:
-   - `sprint/<number>-<short-name>`
-3. Create or update:
-   - `docs/sprints/SPRINT_<number>_<NAME>.md`
-4. Record:
-   - objective
-   - included scope
-   - excluded scope
-   - design decisions
-   - changed files
-   - commands executed
-   - actual test results
-   - failures and fixes
-   - completed items
-   - incomplete items
-   - known limitations
-   - recommended next Sprint
-5. Update `docs/sprints/README.md`.
-6. Commit only after the acceptance criteria have been checked.
-7. Open a Pull Request containing the Sprint summary and verification evidence.
-8. Do not overwrite previous Sprint reports.
-9. Do not treat Codex conversation history as project documentation.
-10. GitHub commits, Pull Requests, Sprint reports, and tags are the source of truth.
-11. Do not start the next Sprint before the current Sprint has been reviewed and committed.
-12. Do not mix unrelated features into one Sprint.
-
-At task completion, Codex must:
-
-- Review `git diff`.
-- Run the relevant tests.
-- Update the Sprint documentation.
-- Create a commit.
-- Attempt push or Pull Request creation when requested and available.
-- Accurately report the Git operations that were actually performed.
+- 사용자가 별도로 요청하지 않는 한 새로운 branch를 생성하지 않는다.
+- 개인 프로젝트의 기본 개발 branch는 `main`이다.
+- 각 Sprint가 끝날 때 관련 테스트를 실행하고 변경사항을 commit한다.
+- 각 Sprint는 별도의 Sprint 문서와 Interview Guide를 남긴다.
+- 각 Sprint 완료 후 annotated Git tag를 생성한다.
+- Dataset, 생성 이미지, model weight, checkpoint, secret은 commit하지 않는다.
+- 실행하지 않은 기능과 측정하지 않은 결과를 문서에 작성하지 않는다.
+- 작업 도중 코드가 불안정하거나 대규모 변경이 필요한 경우에만 별도 branch 사용을 제안한다.
+- 사용자의 명시적인 승인 없이 branch를 자동 생성하지 않는다.
+- 사용자의 명시적인 승인 없이 main history를 rebase하거나 force push하지 않는다.
+- 작업 종료 전 `git diff`를 검토하고 실제 수행한 Git 작업, 테스트 결과, commit hash, tag 상태를 보고한다.
 
 ---
 

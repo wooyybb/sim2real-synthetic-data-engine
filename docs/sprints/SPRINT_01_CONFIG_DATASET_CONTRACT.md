@@ -6,8 +6,8 @@
 - Name: Configuration and Dataset Contract
 - Branch: `sprint/01-config-dataset-contract`
 - Commit: See Git history for `feat: define config and dataset contracts`
-- Pull Request: Pending
-- Tag: Pending
+- Pull Request: Not created; Sprint is being merged directly to `main` per updated project policy.
+- Tag: `sprint-01-config-dataset-contract`
 
 ## Objective
 
@@ -23,6 +23,7 @@ Define a YAML-based experiment configuration schema and a standard dataset sampl
 - Config validation CLI.
 - Unit tests for config and dataset contract validation.
 - Documentation updates reflecting implemented Sprint 01 scope.
+- Sprint interview guide for explaining the work in Korean.
 
 ## Excluded Scope
 
@@ -97,6 +98,8 @@ Define a YAML-based experiment configuration schema and a standard dataset sampl
 - `AGENTS.md`
 - `docs/sprints/README.md`
 - `docs/sprints/SPRINT_01_CONFIG_DATASET_CONTRACT.md`
+- `docs/interview/README.md`
+- `docs/interview/SPRINT_01_INTERVIEW_GUIDE.md`
 
 ## Commands Executed
 
@@ -131,6 +134,7 @@ rg -n "C:\\Users\\user|C:\\Users|api[_-]?key\s*=|password\s*=|access[_-]?token\s
   - `Enabled outputs: rgb, depth, instance_mask`
 - `git diff --check`: PASS, with line-ending normalization warnings for edited text files.
 - Secret and real absolute path scan: PASS, no matches.
+- Final verification after policy and interview documentation updates is recorded in Git history for `feat: complete Sprint 01 config and dataset contracts`.
 
 ## Failures and Fixes
 
@@ -149,12 +153,12 @@ rg -n "C:\\Users\\user|C:\\Users|api[_-]?key\s*=|password\s*=|access[_-]?token\s
 - Config validation CLI added.
 - Config and dataset tests added.
 - README, project spec, architecture, config docs, AGENTS, and Sprint docs updated.
+- Sprint 01 Interview Guide added.
 - Acceptance criteria verified.
 
 ## Incomplete Items
 
-- Pull Request is pending.
-- Sprint tag is pending.
+- Sprint 01 tag must be pushed after merge to `main`.
 
 ## Known Limitations
 
